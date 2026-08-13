@@ -23,3 +23,36 @@ const fibRec = function (n, arr = [0, 1]) {
 }
 
 console.log(fibRec(7));
+
+//merge sort
+
+const mergeSort = function (arr) {
+    if (arr.length <= 1) return arr;
+    
+    const mid = Math.floor(arr.length/2);
+    const left = arr.slice(0, mid);
+    const right = arr.slice(mid);
+
+    return merge(mergeSort(left), mergeSort(right));
+}
+
+const merge = function (left, right){
+    let res = [];
+    let leftIndex = 0;
+    let rightIndex = 0;
+
+    while (leftIndex < left.length && rightIndex < right.length){
+        if (left[leftIndex] < right[rightIndex]) {
+            res.push(left[leftIndex]);
+            leftIndex++;
+        } else {
+            res.push(right[rightIndex]);
+            rightIndex++;
+        }
+    }
+    return res
+        .concat(left.slice(leftIndex))
+        .concat(right.slice(rightIndex));
+}
+
+console.log(mergeSort([8, 5, 2, 4, 1, 3, 7, 6]));
